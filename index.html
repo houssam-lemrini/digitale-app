@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digitale : lève un doigt, il chante</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5'><path d='M0 2h1v3H0z' fill='%23e8112d'/><path d='M1 1h1v4H1z' fill='%23ff7a00'/><path d='M2 0h1v5H2z' fill='%23ffd400'/><path d='M3 1h1v4H3z' fill='%238cd600'/><path d='M4 2h1v3H4z' fill='%2300a88f'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<video id="cam" playsinline muted></video>
+<canvas id="stage" aria-label="Scène : mains suivies, rubans de notes et clavier"></canvas>
+
+<header id="bar" hidden>
+  <strong>Digitale</strong>
+  <div class="seg" role="group" aria-label="Façon de jouer">
+    <button data-mode="doigts" aria-pressed="true">Doigts</button>
+    <button data-mode="compter" aria-pressed="false">Compter</button>
+  </div>
+  <select id="scale" aria-label="Gamme"></select>
+  <select id="inst" aria-label="Son"></select>
+  <select id="song" aria-label="Partition"></select>
+  <button id="beat" aria-pressed="false">Batterie <kbd>B</kbd></button>
+  <button id="loop" aria-pressed="false">Boucle <kbd>R</kbd></button>
+  <button id="clear" hidden>Effacer la boucle</button>
+  <button id="hood" aria-pressed="false">Sous le capot <kbd>S</kbd></button>
+</header>
+
+<aside id="panel" hidden aria-label="Sous le capot">
+  <h2>Ce que voit le modèle</h2>
+  <div class="views">
+    <figure><canvas id="v-crop" width="64" height="64"></canvas><figcaption>Fenêtre 64×64</figcaption></figure>
+    <figure><canvas id="v-hog" width="256" height="256"></canvas><figcaption>HOG, 1764 valeurs</figcaption></figure>
+  </div>
+  <div class="seg" role="group" aria-label="Modèle utilisé">
+    <button data-model="geo" aria-pressed="true">Géométrie + SVM</button>
+    <button data-model="hog" aria-pressed="false">HOG + SVM (TP6)</button>
+  </div>
+  <p id="m-text"></p>
+  <canvas id="v-svm" width="600" height="330"></canvas>
+  <p class="small">Un point par SVM : sa valeur f(x). La note part quand il sort de la zone hachurée à droite, et
+  s'arrête quand il en sort à gauche. Dedans, rien ne change, donc la note ne tremble pas.</p>
+  <p class="small" id="timing"></p>
+  <p class="small"><a href="CREDITS.txt" target="_blank" rel="noopener">Sources et licences</a></p>
+</aside>
+
+<p id="hint" role="status" hidden></p>
+
+<main id="intro">
+  <div id="strings" aria-hidden="true"></div>
+  <div class="card">
+    <h1>Digitale</h1>
+    <p class="lead">Lève un doigt, il chante.</p>
+    <button id="go">Allumer la caméra</button>
+    <p id="status" role="status">Cinq SVM, un par doigt, décident quelles notes sonnent.
+    La vidéo reste sur cet appareil.</p>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

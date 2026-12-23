@@ -1,0 +1,100 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("vendor/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+}
+:root {
+  --ink: #0d0e10;
+  --panel: #16181b;
+  --line: #3a3e44;
+  --text: #f4f4f1;
+  --soft: #b4b8bd;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--ink);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; }
+#cam, #stage { position: fixed; inset: 0; width: 100%; height: 100%; }
+/* Le monde est en noir et blanc : seules les notes sont en couleur. */
+#cam { object-fit: cover; transform: scaleX(-1); filter: grayscale(1) contrast(1.15) brightness(.52); background: var(--ink); }
+
+button, select {
+  font: inherit; color: var(--text); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: .42rem .7rem; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--soft); }
+button[aria-pressed="true"] { background: var(--text); color: var(--ink); border-color: var(--text); }
+:focus-visible { outline: 3px solid #ffd400; outline-offset: 2px; }
+kbd { font: inherit; font-size: .8em; opacity: .65; margin-left: .25rem; }
+.seg { display: flex; }
+.seg button { border-radius: 0; white-space: nowrap; }
+.seg button:first-child { border-radius: 6px 0 0 6px; }
+.seg button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+
+#bar {
+  position: fixed; inset: 0 0 auto 0; padding: .8rem 1rem; display: flex; flex-wrap: wrap;
+  gap: .6rem .8rem; align-items: center; font-size: .92rem;
+}
+#bar strong { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; margin-right: .6rem; }
+#beat { margin-left: auto; }
+#loop.wait, #loop.rec { background: #e8112d; border-color: #e8112d; color: #fff; }
+#loop.wait { background: transparent; }
+
+#panel {
+  position: fixed; right: 1rem; top: calc(var(--bar, 3.8rem) + .6rem); width: 21rem; max-height: calc(100dvh - var(--bar, 3.8rem) - 1.6rem); overflow: auto;
+  background: var(--panel); border-radius: 10px; padding: .9rem 1rem; display: grid; gap: .65rem; scrollbar-width: thin;
+}
+#panel h2 { font-size: 1.05rem; font-weight: 700; }
+#panel .seg button { flex: 1; font-size: .85rem; padding: .4rem .3rem; }
+.views { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.views canvas { width: 100%; aspect-ratio: 1; background: #000; border-radius: 4px; display: block; }
+#v-crop { image-rendering: pixelated; }
+#v-svm { width: 100%; }
+figcaption, .small { font-size: .82rem; color: var(--soft); line-height: 1.4; }
+.small a { color: inherit; }
+figcaption { margin-top: .3rem; }
+#m-text { font-size: .92rem; line-height: 1.4; }
+
+#hint {
+  position: fixed; left: 50%; top: 40%; transform: translateX(-50%); text-align: center;
+  font-size: clamp(1.3rem, 3vw, 2.2rem); font-weight: 600; max-width: 22ch; text-wrap: balance;
+  text-shadow: 0 1px 12px #000;
+}
+
+#intro { position: fixed; inset: 0; background: var(--ink); display: grid; align-items: end; }
+#strings { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; gap: 1vw; padding-right: 4vw; }
+#strings i { width: 4.2vw; height: var(--h); background: var(--c); transform-origin: bottom; animation: rise .9s cubic-bezier(.2, .9, .25, 1) var(--d) backwards; }
+@keyframes rise { from { transform: scaleY(0); } }
+.card { position: relative; padding: 0 5vw 7vh; max-width: 42rem; }
+h1 { font-size: clamp(3.4rem, 9.5vw, 8.5rem); font-weight: 800; letter-spacing: -.045em; line-height: .9; }
+.lead { font-size: clamp(1.4rem, 2.6vw, 2.2rem); margin: 1rem 0 1.8rem; }
+#go { font-size: 1.2rem; font-weight: 700; padding: .85rem 1.4rem; background: var(--text); color: var(--ink); border-color: var(--text); }
+#go:hover { background: #ffd400; border-color: #ffd400; }
+#go:disabled { opacity: .5; cursor: progress; }
+#status { margin-top: 1.2rem; color: var(--soft); max-width: 34ch; line-height: 1.45; }
+#status.error { color: #ffb3a8; }
+
+@media (pointer: coarse) { kbd { display: none; } button, select { touch-action: manipulation; } }
+/* Téléphone tenu droit : deux rangées de commandes, et le panneau prend toute la largeur. */
+@media (max-width: 600px) {
+  #strings { opacity: .35; }
+  #loop, #clear, #bar strong { display: none; }
+  #bar { padding: .6rem; gap: .5rem; }
+  #bar button { padding: .5rem .6rem; }
+  #beat { margin-left: 0; }
+  #bar > button { flex: 1; white-space: nowrap; }
+  /* 16 px : en dessous, l'iPhone zoome sur la page dès qu'on touche une liste. */
+  #bar select { order: 1; flex: 1 1 30%; min-width: 0; font-size: 16px; padding: .5rem .3rem; text-overflow: ellipsis; }
+  #panel { left: .6rem; right: .6rem; width: auto; }
+}
+/* Téléphone couché : peu de hauteur, donc une barre plus serrée. */
+@media (max-height: 480px) {
+  #bar { padding: .5rem .6rem; gap: .4rem; font-size: .82rem; }
+  #bar button, #bar select { padding: .4rem .5rem; }
+  #bar select { width: 7.8rem; text-overflow: ellipsis; }
+  #bar strong { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { #strings i { animation: none; } }

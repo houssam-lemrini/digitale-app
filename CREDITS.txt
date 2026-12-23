@@ -1,0 +1,14 @@
+Digitale : sources et licences
+
+model.json
+  Cinq SVM entraînés pour ce projet sur des points de main extraits de HaGRIDv2
+  (Nuzhdin et al., 2024, https://arxiv.org/abs/2412.01508, https://github.com/hukenovs/hagrid).
+  Dérivé de HaGRID : reste sous sa licence, attribution et partage dans les mêmes conditions.
+  https://github.com/hukenovs/hagrid/blob/master/license/en_us.pdf
+  Modification : photos réduites à des mesures géométriques et à des descripteurs HOG. Aucune photo ici.
+
+vendor/hand_landmarker.task, vendor/vision_bundle.mjs, vendor/wasm/
+  MediaPipe Hand Landmarker, Google, licence Apache 2.0 (vendor/MEDIAPIPE_LICENSE).
+
+vendor/fonts/BricolageGrotesque.woff2
+  Bricolage Grotesque, licence SIL Open Font License 1.1 (vendor/fonts/OFL.txt).
