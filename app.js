@@ -457,7 +457,7 @@ async function begin() {
     loading.catch(() => {});
     cam.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 }, facingMode: "user" }, audio: false });
     await cam.play();
-    st.textContent = "Préparation du modèle. La première fois, il faut télécharger environ 24 Mo.";
+    st.textContent = "Préparation du modèle. La première fois, compte dix à vingt secondes.";
     S.models = await loading;
     wire();
     setModel("geo");
